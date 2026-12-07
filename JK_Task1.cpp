@@ -54,9 +54,9 @@ public:
 int main() {
     //creating states
     LexicalState A, B, C, D, E;
+    A.changeNext({&A, &B});
     B.changeNext({&C, &B});
     C.changeNext({&A, &D});
-    A.changeNext({&A, &B});
     D.changeNext({&A, &E});
     E.changeNext({&E, &E});
     E.changeValid();
@@ -67,7 +67,7 @@ int main() {
     std::getline(std::cin, input);
     std::istringstream stream(input);
     std::vector<int> arr;
-    int num;
+    
     //put input into vector for analysis
     for (char c : input) {
             arr.push_back(c - '0'); 
