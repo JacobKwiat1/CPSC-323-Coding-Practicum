@@ -7,7 +7,7 @@ class Parser {
         std::string parse(std::string in) {
             input = in;
             S();
-            if(input.empty() == 0) {
+            if(input.length() == 0) {
                 return "Syntax Correct";
             }
             return "Syntax Error";
@@ -15,6 +15,7 @@ class Parser {
 
     private:
         char lookahead() {
+            //std::cout << input[0];
             return input[0];
         }
 
@@ -23,19 +24,28 @@ class Parser {
                 input = input.erase(0,1);
             }
             else {
-                throw std::invalid_argument("This character does not match");
+                //throw std::invalid_argument("This character does not match");
+                std::cout << "Syntax Error";
+                std::exit(1);
             }
         }
 
         void S() {
             if(lookahead() == '(') {
+                std::cout << "( going: " << input << "\n";
                 match('(');
+                std::cout << "S() going: " << input << "\n";
                 S();
+                std::cout << ") going: " << input << "\n";
                 match(')');
             }
-            
             else if(lookahead() == 'a') {
+                std::cout << "a going: " << input << "\n";
                 match('a');
+            }
+            else {
+                std::cout << "Syntax Error";
+                std::exit(1);
             }
         }
 };
