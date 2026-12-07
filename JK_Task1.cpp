@@ -79,5 +79,5 @@ int main() {
     } else {
         std::cout << "REJECTED";
     }
-    return 1;
+    return 0;
 }
