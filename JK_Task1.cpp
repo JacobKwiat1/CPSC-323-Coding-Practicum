@@ -6,7 +6,6 @@
 #include <array>
 #include <vector>
 #include <sstream>
-#include <queue>
 #include <string>
 class LexicalState {
     LexicalState* next[2];
@@ -62,7 +61,7 @@ int main() {
     E.changeValid();
 
     //take input
-    std::cout << "enter string of '1's and '0's (separated by spaces): ";
+    std::cout << "enter string of '1's and '0's: ";
     std::string input;
     std::getline(std::cin, input);
     std::istringstream stream(input);

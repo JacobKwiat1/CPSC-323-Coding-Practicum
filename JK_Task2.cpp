@@ -1,13 +1,13 @@
 #include <string>
 #include <stdexcept>
 #include <iostream>
-class Parser {
+class SyntaxAnalyzer {
     std::string input;
     public:
         std::string parse(std::string in) {
             input = in;
             S();
-            if(input.length() == 0) {
+            if(lookahead() == '$') {
                 return "Syntax Correct";
             }
             return "Syntax Error";
@@ -15,7 +15,6 @@ class Parser {
 
     private:
         char lookahead() {
-            //std::cout << input[0];
             return input[0];
         }
 
@@ -24,7 +23,6 @@ class Parser {
                 input = input.erase(0,1);
             }
             else {
-                //throw std::invalid_argument("This character does not match");
                 std::cout << "Syntax Error";
                 std::exit(1);
             }
@@ -32,15 +30,11 @@ class Parser {
 
         void S() {
             if(lookahead() == '(') {
-                std::cout << "( going: " << input << "\n";
                 match('(');
-                std::cout << "S() going: " << input << "\n";
                 S();
-                std::cout << ") going: " << input << "\n";
                 match(')');
             }
             else if(lookahead() == 'a') {
-                std::cout << "a going: " << input << "\n";
                 match('a');
             }
             else {
@@ -54,7 +48,7 @@ int main() {
     std::string in;
     std::cout << "Please input string: ";
     std::cin >> in;
-    Parser doohicky = Parser();
-    std::cout << doohicky.parse(in);
+    SyntaxAnalyzer parser = SyntaxAnalyzer();
+    std::cout << parser.parse(in+'$');
     return 0;
 }
